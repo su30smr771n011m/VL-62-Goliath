@@ -1,7 +1,7 @@
 using System;using System.Collections.Generic;using System.IO;using System.Linq;using BepInEx;using BepInEx.Logging;using HarmonyLib;using UnityEngine;using UnityEngine.SceneManagement;
-[assembly:System.Reflection.AssemblyVersion("1.0.1.0"),System.Reflection.AssemblyFileVersion("1.0.1.0")]
+[assembly:System.Reflection.AssemblyVersion("1.0.2.0"),System.Reflection.AssemblyFileVersion("1.0.2.0")]
 namespace Goliath {
- [BepInPlugin(Id,"VL-62 Goliath","1.0.1")]
+ [BepInPlugin(Id,"VL-62 Goliath","1.0.2")]
  public sealed class Plugin:BaseUnityPlugin {
   const string Id="com.rvaleworks.vl62.goliath";internal static ManualLogSource Log; public static AircraftDefinition Definition=>Craft.Lift.Definition; Harmony h;
   void Awake(){

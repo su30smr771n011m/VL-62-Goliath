@@ -1,6 +1,14 @@
-# VL-62 Goliath 1.0.1
+# VL-62 Goliath 1.0.2
 
 For Nuclear Option 0.35.4 on Windows x64 with BepInEx 5.
+
+## New in 1.0.2
+
+- **Crash with DirectX 12.** With the game started in DirectX 12 (launch option `-force-d3d12`), it crashed as soon as you clicked FLY. The map on the cockpit screen was stored in a colour format that DirectX 12 cannot use this way. It looks the same as before and now works with both.
+- **Rotor power dial.** The number and needle for the rotor on the engine screen jumped between the power of one rotor and of both. They now hold steady and show both together.
+- **Time and range left.** The two estimates on the flight page wandered up and down by a few percent. They are steady now.
+
+Nothing else changed.
 
 ## New in 1.0.1
 
@@ -40,7 +48,9 @@ Nothing changed in how it flies and fights, and missions that use the VL-62 keep
 
 The author has flown the versions leading up to this one since 23 December 2026 in the full game.
 
-This exact build was checked offline in a separate copy of the game, version 0.35.4, without any other mod: it loads without errors, stands still with the brakes on and the collective up, starts rolling with the fans, stops by itself after 22 m, takes off with 42.7 t, holds a hover with every part intact, and the crew gets out. All eight liveries were compared with 1.0.0 from five sides each, and the damage from two. It also loads without a graphics card, as on a server. Nothing more was tried there.
+Version 1.0.1 was checked offline in a separate copy of the game, version 0.35.4, without any other mod: it loads without errors, stands still with the brakes on and the collective up, starts rolling with the fans, stops by itself after 22 m, takes off with 42.7 t, holds a hover with every part intact, and the crew gets out. All eight liveries were compared with 1.0.0 from five sides each, and the damage from two. It also loads without a graphics card, as on a server. Nothing more was tried there.
+
+This exact build differs from it only in the picture format of the map, in the rotor power dial and in how time and range left are worked out. It was flown offline in a separate copy of the game together with the AL-62 1.0.1: start-up, hover, full climb, cruise, 30 t of extra weight and one engine lost. The dial showed the power of both rotors without a jump, and no other number on the screens jumped back and forth. The map fix came last: the crash was repeated with the old version under DirectX 12, then this one was spawned and flown under DirectX 12 and DirectX 11, alone and next to the AL-62 1.0.1, without a crash. The map was compared with the old one.
 
 Checked in earlier versions with the same flight code: speed run, turns, landing, crash, take-off at 69 t, damage and torn off wings, the gun against parked trucks, the laser on four targets, the AGM-68, AGM-48, AGR-18, IRM-S2 and dual Auger, dropping a vehicle, and all eight liveries.
 

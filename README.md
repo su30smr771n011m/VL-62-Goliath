@@ -2,7 +2,7 @@
 
 A heavy armed transport helicopter for Nuclear Option, from RValeWorks. Two coaxial five-blade rotors, two pusher fans, three engines, a hold for vehicles of up to 40 tonnes and ten wing pylons to fight its way in.
 
-Version 1.0.1, for Nuclear Option 0.35.4 on Windows x64 with BepInEx 5.
+Version 1.0.2, for Nuclear Option 0.35.4 on Windows x64 with BepInEx 5.
 
 - **Download:** the zip on the [releases page](../../releases/latest).
 - **Install:** close the game and extract the folder `com.rvaleworks.vl62.goliath` into `BepInEx/plugins`. No other mods are required. When you update, delete the old folder first.

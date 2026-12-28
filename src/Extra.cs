@@ -52,11 +52,13 @@ namespace Goliath {
   static void Max(object e,string gauge,float v){var f=Graft.Field(e.GetType(),gauge);var o=f.GetValue(e);Graft.Set(o,"maxValue",v);if(f.FieldType.IsValueType)f.SetValue(e,o);}
   static void Prune(object m,System.Reflection.FieldInfo f){var v=f.GetValue(m);if(v is Array a){var L=a.Cast<Obj>().Where(x=>x).ToArray();var r=Array.CreateInstance(f.FieldType.GetElementType(),L.Length);for(int i=0;i<L.Length;i++)r.SetValue(L[i],i);f.SetValue(m,r);}else if(v is IList l)for(int i=l.Count-1;i>=0;i--)if(!(l[i] as Obj))l.RemoveAt(i);}
  }
- /// The rotor dial shows what the gearbox gives to both rotors together, not to the lower one alone.
+ /// The rotor dial shows what the gearbox gives to both rotors together. The game's readout knows only the lower one and kept writing that in between, so it gets a spare dial nobody sees. Only this one moves the real dial, with the game's own number style and rhythm.
  sealed class BothRotors:MonoBehaviour {
-  RotorShaft[] r;TMPro.TextMeshProUGUI text;Transform needle;float at;
-  void Start(){var a=SceneSingleton<CombatHUD>.i?SceneSingleton<CombatHUD>.i.aircraft:null;r=a?a.partLookup.Where(p=>p).Select(p=>p.GetComponent<RotorShaft>()).Where(x=>x).ToArray():new RotorShaft[0];var g=transform.Find("PowerGauge1");if(g){text=g.Find("reading")?.GetComponent<TMPro.TextMeshProUGUI>();needle=g.Find("needle");}}
-  void LateUpdate(){if(!text||Time.timeSinceLevelLoad-at<.1f)return;at=Time.timeSinceLevelLoad;float p=0;foreach(var x in r)if(x)p+=x.GetPower();text.text=(p*.001f).ToString("F1");if(needle)needle.localEulerAngles=Vector3.forward*(p*.001f/25000f)*-300f;}
+  RotorShaft[] r;Action<float> show;float at;
+  void Start(){
+   var a=SceneSingleton<CombatHUD>.i?SceneSingleton<CombatHUD>.i.aircraft:null;r=a?a.partLookup.Where(p=>p).Select(p=>p.GetComponent<RotorShaft>()).Where(x=>x).ToArray():new RotorShaft[0];if(r.Length==0)return;
+   var e=GetComponent<EngineTelemetry>();var f=Graft.Field(typeof(EngineTelemetry),"thrustGauge");var dial=f.GetValue(e);show=(Action<float>)Delegate.CreateDelegate(typeof(Action<float>),dial,"UpdatePower");f.SetValue(e,Activator.CreateInstance(f.FieldType,true));}
+  void LateUpdate(){if(show==null||Time.timeSinceLevelLoad-at<.05f)return;at=Time.timeSinceLevelLoad;float p=0;foreach(var x in r)if(x)p+=x.GetPower();show(p);}
  }
  /// The start-up film of the cockpit screens, played from our own drawings: 54 views round the aircraft in one sheet.
  sealed class Turntable:MonoBehaviour {
